@@ -1,0 +1,26 @@
+---
+title: "03_r_estatico"
+format: html
+---
+
+```{r}
+library(sf)
+library(tmap)
+library(spData)
+
+data(world)
+
+colombia <- world[world$name_long == "Colombia", ]
+
+tm_shape(colombia) +
+  tm_polygons(
+    col = "lightblue",
+    border.col = "black"
+  ) +
+  tm_compass(type = "8star", position = c("left", "top")) +
+  tm_scale_bar(position = c("left", "bottom")) +
+  tm_layout(
+    title = "Mapa de Colombia",
+    frame = FALSE
+  )
+```

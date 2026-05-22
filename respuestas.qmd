@@ -1,0 +1,74 @@
+---
+title: "Taller - Visualización y Mapas Dinámicos"
+author: "Andres Jose Urquijo Parra"
+date: "2026"
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+
+# Introducción
+
+La visualización geoespacial constituye uno de los componentes fundamentales dentro de la geomática moderna, permitiendo representar, analizar y comunicar información territorial mediante mapas digitales interactivos y productos cartográficos estáticos.
+
+El presente taller tuvo como objetivo validar el funcionamiento del entorno de trabajo basado en Docker, VSCode, Jupyter y Quarto, además de explorar herramientas modernas para la visualización geográfica utilizando Python y R.
+
+# Parte A — Validación de Entornos
+
+Durante el laboratorio se desarrollaron ejercicios orientados a:
+
+- Visualización estática con Geopandas.
+- Visualización dinámica mediante Leafmap.
+- Cartografía temática utilizando Tmap.
+- Visualización interactiva en R con Mapview.
+
+# Parte B — Exploración OpenGeos
+
+## Leafmap — Visualización Dinámica
+
+```{python}
+print("Visualización dinámica con Leafmap")
+
+import leafmap
+
+m = leafmap.Map(
+    center=[4.6, -74.1],
+    zoom=6
+)
+
+print("Mapa creado correctamente")
+```
+
+## Nota Técnica
+
+La visualización interactiva mediante widgets HTML presentó limitaciones de renderizado dentro del entorno Docker + VSCode utilizado en el laboratorio. Sin embargo, se verificó correctamente la ejecución de las librerías Leafmap y Mapview, así como la generación de objetos cartográficos dinámicos.
+
+# Preguntas de Análisis
+
+## 1. Facilidad e Intuición
+
+La librería más intuitiva fue Leafmap debido a su facilidad para crear mapas interactivos con pocas líneas de código y una sintaxis sencilla. Esto facilita el aprendizaje para usuarios sin experiencia previa en programación.
+
+## 2. Calidad Cartográfica
+
+Para productos cartográficos en PDF, la herramienta que ofrece mejor acabado visual es `tmap`, debido a su capacidad de incorporar elementos cartográficos como escalas, brújulas y leyendas de manera profesional.
+
+## 3. Potencial de la Documentación
+
+Una funcionalidad destacada encontrada en OpenGeos fue la integración de Geemap con Google Earth Engine, permitiendo acceder y procesar imágenes satelitales directamente desde Python.
+
+## 4. Elección de Herramientas
+
+En una emergencia ambiental se utilizaría Leafmap o Geemap debido a la rapidez con la que permiten desplegar visores web interactivos y compartir información espacial con personal no técnico.
+
+# Conclusiones
+
+El taller permitió validar el funcionamiento del entorno geoespacial configurado mediante Docker y VSCode, así como explorar herramientas modernas para la visualización espacial utilizando tecnologías Open Source.

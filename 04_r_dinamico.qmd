@@ -1,0 +1,29 @@
+---
+title: "04_r_dinamico"
+format: html
+---
+
+```{r}
+library(mapview)
+library(sf)
+
+# Coordenadas Universidad Nacional - Bogotá
+coords <- data.frame(
+  lon = -74.082,
+  lat = 4.635
+)
+
+# Convertir a objeto espacial
+punto <- st_as_sf(
+  coords,
+  coords = c("lon", "lat"),
+  crs = 4326
+)
+
+# Crear mapa interactivo
+mapview(
+  punto,
+  zoom = 15,
+  legend = TRUE
+)
+```
